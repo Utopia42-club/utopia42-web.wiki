@@ -3,7 +3,8 @@
 Plugin is a JavaScript file that enables users to build complicated structures easily and add custom features to the game.
 
 ## Script Structure 
-Script is a simple JS file which **should** have and asynchronous main function that gets called by the game. 
+Utopia game engine will lookup an asynchronous function named **main** as the entry point of the plugin execution. Developers must provide the main function like this:
+
 ```javascript
 // script.js
 
@@ -13,14 +14,14 @@ async  function  main(){
 }
 ```
 ## Getting input from user
-Most of the scripts you write will need some way to interact with a user. There are three steps here for getting input from user
+Developers may ask for user input following these three steps:
 
- 1. Define input structure and fields, aka *inputs descriptor*
- 2. Call UtopiaApi.getInputsFromUser method and pass descriptor to it as parameter
- 3. Using the return value of *getInputsFromUser* to access user submitted values
+ 1. Define *inputs descriptor*, i.e, input parameter definition json.
+ 2. Call *UtopiaApi.getInputsFromUser* method and pass descriptor to it as parameter
+ 3. Get and use return value of *UtopiaApi.getInputsFromUser* as the input parameter values
  
  ### Writing input Descriptor
-A descriptor is nothing more than a list of input properties, each with the following structure:
+A descriptor is a json list which describes input parameters for the plugin. Each input put parameter is defined using the following json structure:
 ```ts
 {  
     name: string;  
@@ -70,8 +71,7 @@ Field gets prefilled with this in the generated frontend
 | 'blockType' | A combo box whose values represent the different types of blocks supported in the game | 
 
 ## Interacting with game 
-In the script, there is an object named *UtopiaApi* which provides methods for interacting with the game.
-Available methods are:
+ A javascript object named *UtopiaApi* provides miscellaneous methods to interact with the game. Here is a list of all available methods:
 
  - ***placeBlock*** (type: string, x: number, y: number, z: number) -> boolean
 As the name suggests you can place blocks in game using this method. This method returns a boolean indicating whether or not the block is placed in the game. For example placing a block at the exact player position will fail and return false.
