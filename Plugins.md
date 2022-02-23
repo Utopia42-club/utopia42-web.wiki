@@ -1,0 +1,142 @@
+
+# Utopia Plugin
+Plugin is a JavaScript file that enables users to build complicated structures easily and add custom features to the game.
+
+## Script Structure 
+Script is a simple JS file which **should** have and asynchronous main function that gets called by the game. 
+```javascript
+// script.js
+
+// ...
+async  function  main(){ 
+	// ...
+}
+```
+## Getting input from user
+Most of the scripts you write will need some way to interact with a user. There are three steps here for getting input from user
+
+ 1. Define input structure and fields, aka *inputs descriptor*
+ 2. Call UtopiaApi.getInputsFromUser method and pass descriptor to it as parameter
+ 3. Using the return value of *getInputsFromUser* to access user submitted values
+ 
+ ### Writing input Descriptor
+A descriptor is nothing more than a list of input properties, each with the following structure:
+```ts
+{  
+    name: string;  
+    label?: string;  
+    hint: string;  
+    required: boolean;  
+    type: 'text' | 'number' | 'selection' | 'position' | 'land' | 'blockType';  
+    options?: { key: string, value: any }[];  
+    defaultValue?: any;  
+}
+```
+#### name 
+The name you are giving to your input. This will be the property name of user submitted value for this field in the return value of *getInputsFromUser*.
+
+#### label
+Label for the generated frontend field
+The value of this field can also be simple HTML strings  like
+```html
+<span style="color:red;"><i>Fancy Label</i></span>
+```
+
+#### hint
+Hint for the generated frontend field
+The value of this field can also be simple HTML string s
+```html
+<span style="color:orange;"><i>Fancy hint</i></span>
+```
+
+#### required
+Field can be required or optional. Empty required fields disables the submit button of *inputs dialog*.
+
+#### options
+Provides suggested values for 'text', 'number', or 'selection' fields, so users can select from them.
+Options is a list of key value pairs in which key is a simple string that represents the value and will be shown to the user.
+
+#### defaultValue
+Field gets prefilled with this in the generated frontend
+
+#### type 
+| Type | Description |
+|--|--|
+| 'text' | Simple text field |
+| 'number' | Simple number field |
+| 'selection' | Using this along with options creates a combo box with provided options for user to select from |
+| 'position' | Getting a position in game from user (This field also allows users to select their current position or any of the marker blocks in the game as a value) |
+| 'land' | Combo box which its values are user owned lands | 
+| 'blockType' | A combo box whose values represent the different types of blocks supported in the game | 
+
+## Interacting with game 
+In the script, there is an object named *UtopiaApi* which provides methods for interacting with the game.
+Available methods are:
+
+ - ***placeBlock*** (type: string, x: number, y: number, z: number) -> boolean
+As the name suggests you can place blocks in game using this method. This method returns a boolean indicating whether or not the block is placed in the game. For example placing a block at the exact player position will fail and return false.
+	Here's how it's used:
+	```ts
+	let result = await UtopiaApi.placeBlock("grass", 1, 2, 3);
+	if(result)
+		console.log("Block placed successfully")
+	else
+		console.log("Failed to place the block")
+	```
+- ***getPlayerPosition*** ( ) -> { x:number, y:number, z:number }
+	Used for getting current position of player in game
+	```ts
+	let position = await UtopiaApi.getPlayerPosition();
+	console.log("Player is now at x:" + position.x + " y:" + position.y + " z:" + position.z);
+	```
+- ***getBlockTypes*** ( ) -> string[]
+		Used for getting list of supported block types in game
+	```ts
+	let types = await UtopiaApi.getBlockTypes();
+	```
+- ***getPlayerLands*** ( ) -> Land[]
+		Used for getting list of user lands 
+	```ts
+	let lands = await UtopiaApi.getPlayerLands();
+	// Land object has the following properties:
+		// id?: number;  
+		// startCoordinate: { x:number, y:number, z:number };  
+		// endCoordinate: { x:number, y:number, z:number };  
+		// time?: number;  
+		// ipfsKey?: string;  
+		// isNft?: boolean;  
+		// owner?: string;  
+		// properties?: { color:string };	
+	```
+- ***getCurrentLand*** ( ) -> Land
+		Used for getting the land user is currently in
+	```ts
+	let land = await UtopiaApi.getCurrentLand();
+	```
+- ***getMarkers*** ( ) -> Marker[]
+			Used for getting available markers in game 
+	```ts
+	let markers = await UtopiaApi.getMarkers();
+	// Marker object has the following properties:
+		// position: { x:number, y:number, z:number };  
+		// name?: string;  
+	```
+- ***getCurrentWallet*** ( ) -> string
+			Used for getting current wallet address that user is logged in with 
+	```ts
+	let wallet = await UtopiaApi.getCurrentWallet();
+	```
+
+### Notes in calling UtopiaApi methods
+
+ - Every method returns a promise
+ - Returned promises can get rejected by error.
+  UtopiaApi.getInputsFromUser, for example, will throw an exception if the user cancels the inputs dialog.
+  One way of handling that would be:
+	```ts
+	try {
+		let inputs = await UtopiaApi.getInputsFromUser(descriptor);
+	} catch (e) {
+		// You can either go on without inputs or ask again... 
+	}
+	```
