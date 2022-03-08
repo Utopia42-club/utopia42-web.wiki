@@ -31,6 +31,7 @@ A descriptor is a json list which describes input parameters for the plugin. Eac
     type: 'text' | 'number' | 'selection' | 'position' | 'land' | 'blockType';  
     options?: { key: string, value: any }[];  
     defaultValue?: any;  
+    isList: boolean = false;
 }
 ```
 #### name 
@@ -38,14 +39,14 @@ The name you are giving to your input. This will be the property name of user su
 
 #### label
 Label for the generated frontend field
-The value of this field can also be simple HTML strings  like
+The value of this field can also be simple HTML strings like
 ```html
 <span style="color:red;"><i>Fancy Label</i></span>
 ```
 
 #### hint
 Hint for the generated frontend field
-The value of this field can also be simple HTML string s
+The value of this field can also be simple HTML string
 ```html
 <span style="color:orange;"><i>Fancy hint</i></span>
 ```
@@ -57,8 +58,12 @@ Field can be required or optional. Empty required fields disables the submit but
 Provides suggested values for 'text', 'number', or 'selection' fields, so users can select from them.
 Options is a list of key value pairs in which key is a simple string that represents the value and will be shown to the user.
 
+#### isList
+A list of inputs of this type will be displayed if this is true, and user can add or remove entries from manually. A list of positions can, for example, be obtained from the user.
+
 #### defaultValue
-Field gets prefilled with this in the generated frontend
+Field gets prefilled with this in the generated frontend.
+Default value of list inputs would be like : [1, 2, 3] for number field
 
 #### type 
 | Type | Description |
@@ -71,13 +76,34 @@ Field gets prefilled with this in the generated frontend
 | 'blockType' | A combo box whose values represent the different types of blocks supported in the game | 
 
 ## Interacting with game 
- A javascript object named *UtopiaApi* provides miscellaneous methods to interact with the game. Here is a list of all available methods:
+ A javascript object named *UtopiaApi* provides miscellaneous methods to interact with the game. 
+ All UtopiaApi methods returns an [RxJs](https://rxjs.dev/) Observable. Here is how you can get the observable value:
+ ```ts
+    // Normal subscription
+    UtopiaApi.currentLand().subscribe(
+    (land) => {
+      console.log("Land", land);
+    },
+    (error) => {
+      console.error(error);
+    }
+   );
+
+    // To have await functionality
+    let inputs = await rxjs.firstValueFrom(
+      UtopiaApi.getInputsFromUser(baseParams)
+    );
+    console.log(inputs);
+ ```
+
+
+ Here is a list of all available methods:
 
  - ***placeBlock*** (type: string, x: number, y: number, z: number) -> boolean
 As the name suggests you can place blocks in game using this method. This method returns a boolean indicating whether or not the block is placed in the game. For example placing a block at the exact player position will fail and return false.
 	Here's how it's used:
 	```ts
-	let result = await UtopiaApi.placeBlock("grass", 1, 2, 3);
+	let result = await rxjs.firstValueFrom(UtopiaApi.placeBlock("grass", 1, 2, 3));
 	if(result)
 		console.log("Block placed successfully")
 	else
@@ -86,18 +112,18 @@ As the name suggests you can place blocks in game using this method. This method
 - ***getPlayerPosition*** ( ) -> { x:number, y:number, z:number }
 	Used for getting current position of player in game
 	```ts
-	let position = await UtopiaApi.getPlayerPosition();
+	let position = await rxjs.firstValueFrom(UtopiaApi.getPlayerPosition());
 	console.log("Player is now at x:" + position.x + " y:" + position.y + " z:" + position.z);
 	```
 - ***getBlockTypes*** ( ) -> string[]
 		Used for getting list of supported block types in game
 	```ts
-	let types = await UtopiaApi.getBlockTypes();
+	let types = await rxjs.firstValueFrom(UtopiaApi.getBlockTypes());
 	```
 - ***getPlayerLands*** ( ) -> Land[]
 		Used for getting list of user lands 
 	```ts
-	let lands = await UtopiaApi.getPlayerLands();
+	let lands = await rxjs.firstValueFrom(UtopiaApi.getPlayerLands());
 	// Land object has the following properties:
 		// id?: number;  
 		// startCoordinate: { x:number, y:number, z:number };  
@@ -111,12 +137,12 @@ As the name suggests you can place blocks in game using this method. This method
 - ***getCurrentLand*** ( ) -> Land
 		Used for getting the land user is currently in
 	```ts
-	let land = await UtopiaApi.getCurrentLand();
+	let land = await rxjs.firstValueFrom(UtopiaApi.getCurrentLand());
 	```
 - ***getMarkers*** ( ) -> Marker[]
 			Used for getting available markers in game 
 	```ts
-	let markers = await UtopiaApi.getMarkers();
+	let markers = await rxjs.firstValueFrom(UtopiaApi.getMarkers());
 	// Marker object has the following properties:
 		// position: { x:number, y:number, z:number };  
 		// name?: string;  
@@ -124,19 +150,8 @@ As the name suggests you can place blocks in game using this method. This method
 - ***getCurrentWallet*** ( ) -> string
 			Used for getting current wallet address that user is logged in with 
 	```ts
-	let wallet = await UtopiaApi.getCurrentWallet();
+	let wallet = await rxjs.firstValueFrom(UtopiaApi.getCurrentWallet());
 	```
 
 ### Notes in calling UtopiaApi methods
-
- - Every method returns a promise
- - Returned promises can get rejected by error.
-  UtopiaApi.getInputsFromUser, for example, will throw an exception if the user cancels the inputs dialog.
-  One way of handling that would be:
-	```ts
-	try {
-		let inputs = await UtopiaApi.getInputsFromUser(descriptor);
-	} catch (e) {
-		// You can either go on without inputs or ask again... 
-	}
-	```
+ - UtopiaApi.getInputsFromUser, will returns an error through observable if the user cancels the inputs dialog.
