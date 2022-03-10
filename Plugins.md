@@ -16,11 +16,11 @@ async  function  main(){
 ## Getting input from user
 Developers may ask for user input following these three steps:
 
- 1. Define *inputs descriptor*, i.e, input parameter definition json.
+ 1. Define *inputs descriptor*, i.e, input parameters definition.
  2. Call *UtopiaApi.getInputsFromUser* method and pass descriptor to it as parameter
  3. Get and use return value of *UtopiaApi.getInputsFromUser* as the input parameter values
  
- ### Writing input Descriptor
+### Writing input Descriptor
 A descriptor is a json list which describes input parameters for the plugin. Each input put parameter is defined using the following json structure:
 ```ts
 {  
@@ -74,6 +74,52 @@ Default value of list inputs would be like : [1, 2, 3] for number field
 | 'position' | Getting a position in game from user (This field also allows users to select their current position or any of the marker blocks in the game as a value) |
 | 'land' | Combo box which its values are user owned lands | 
 | 'blockType' | A combo box whose values represent the different types of blocks supported in the game | 
+
+
+### Example of getting input from user 
+Consider an example where you want to get two positions from the user and one block type to connect those two positions with that specific block type. Here is how you can do it:
+```js
+var descriptor = [
+  {
+    label: "A",
+    name: "a",
+    type: "position",
+    required: true,
+  },
+  {
+    label: "B",
+    name: "b",
+    type: "position",
+    required: true,
+  },
+  {
+    label: "Block Type",
+    name: "blockType",
+    type: "blockType",
+    required: true,
+  },
+];
+var userInputs = await rxjs.firstValueFrom(
+    UtopiaApi.getInputsFromUser({
+      inputs: descriptor,
+    })
+);
+console.log(userInputs);
+```
+**WARNING**: UtopiaApi.getInputsFromUser, will returns an error through observable if the user cancels the inputs dialog. So a better approach would be to surround the code with a try catch block:
+```js
+try {
+    var userInputs = await rxjs.firstValueFrom(
+        UtopiaApi.getInputsFromUser({
+            inputs: descriptor,
+        })
+    );
+    console.log(userInputs);
+} catch (e) {
+    // Try again or go on without inputs
+    console.error(e);
+}
+```
 
 ## Interacting with game 
  A javascript object named *UtopiaApi* provides miscellaneous methods to interact with the game. 
@@ -152,6 +198,3 @@ As the name suggests you can place blocks in game using this method. This method
 	```ts
 	let wallet = await rxjs.firstValueFrom(UtopiaApi.getCurrentWallet());
 	```
-
-### Notes in calling UtopiaApi methods
- - UtopiaApi.getInputsFromUser, will returns an error through observable if the user cancels the inputs dialog.
