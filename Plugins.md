@@ -1,5 +1,5 @@
 
-# Utopia Plugin
+## Utopia Plugin
 Plugin is a JavaScript file that enables users to build complicated structures easily and add custom features to the game.
 
 ## Script Structure 
@@ -77,7 +77,7 @@ Default value of list inputs would be like : [1, 2, 3] for number field
 
 
 ### Example of getting input from user 
-Consider an example where you want to get two positions from the user and one block type to connect those two positions with that specific block type. Here is how you can do it:
+Consider an example where you want to get two positions from the user and one block type to connect those two positions with that specific block type. Let's call it _BlockBuilder_. Here is how you can do it:
 ```js
 var descriptor = [
   {
@@ -101,7 +101,7 @@ var descriptor = [
 ];
 var userInputs = await rxjs.firstValueFrom(
     UtopiaApi.getInputsFromUser({
-      inputs: descriptor,
+        inputs: descriptor,
     })
 );
 console.log(userInputs);
@@ -121,6 +121,43 @@ try {
 }
 ```
 
+#### Using custom grid in inputs dialog
+By default, described fields will be arranged into 3 columns of the same size according to their defemination order.
+In order to define custom grid for fields you can pass a _**gridDescriptor**_ object to _getInputFromUser_ method.
+Let's say we want the fields in our _BlockBuilder_ example to be aligned so that the first two positions appear next to each other in the first row and the block type goes into the second row.
+```js
+var userInputs = await rxjs.firstValueFrom(
+    UtopiaApi.getInputsFromUser({
+        inputs: descriptor,
+        gridDescriptor: {
+            rows : [
+                ['a', 'b'],
+                ['blockType', 'blockType'],
+            ]
+        }
+    })
+);
+```
+We can also define custom rows/column sizes for our grid by providing templateRows/templateColumns in our gridDescriptor.
+For example, suppose we want the first column in _BlockBuilder_ to be twice as large as the second column.
+```js
+var userInputs = await rxjs.firstValueFrom(
+    UtopiaApi.getInputsFromUser({
+        inputs: descriptor,
+        gridDescriptor: {
+            rows : [
+                ['a', 'b'],
+                ['blockType', 'blockType'],
+            ],
+            templateColumns: "2fr 1fr",
+        }
+    })
+);
+```
+You can find more information about templateColumn/templateRows by visiting the links below
+- [templateRows](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows)
+- [templateColumns](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns)
+
 ## Interacting with game 
  A javascript object named *UtopiaApi* provides miscellaneous methods to interact with the game. 
  All UtopiaApi methods returns an [RxJs](https://rxjs.dev/) Observable. Here is how you can get the observable value:
@@ -137,7 +174,7 @@ try {
 
     // To have await functionality
     let inputs = await rxjs.firstValueFrom(
-      UtopiaApi.getInputsFromUser(baseParams)
+      UtopiaApi.getInputsFromUser({inputs: baseParams})
     );
     console.log(inputs);
  ```
