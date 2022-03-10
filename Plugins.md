@@ -121,7 +121,7 @@ try {
 }
 ```
 
-#### Using custom grid in inputs dialog
+### Using custom grid in inputs dialog
 By default, described fields will be arranged into 3 columns of the same size according to their defemination order.
 In order to define custom grid for fields you can pass a _**gridDescriptor**_ object to _getInputFromUser_ method.
 Let's say we want the fields in our _BlockBuilder_ example to be aligned so that the first two positions appear next to each other in the first row and the block type goes into the second row.
