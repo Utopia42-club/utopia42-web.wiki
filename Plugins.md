@@ -221,8 +221,8 @@ This method allows you to place multiple blocks in game with the option of attac
                 },
             },
         ]
-        let result = await rxjs.firstValueFrom(UtopiaApi.placeBlocks(nftWallData));
-        // result --> result {(-3066, 32, -860): true, (-3066, 33, -860): true, (-3066, 34, -860): true}
+    let result = await rxjs.firstValueFrom(UtopiaApi.placeBlocks(nftWallData));
+    // result --> result {(-3066, 32, -860): true, (-3066, 33, -860): true, (-3066, 34, -860): true}
 	```
 - ***getPlayerPosition*** ( ) -> { x:number, y:number, z:number }
 	Used for getting current position of player in game
