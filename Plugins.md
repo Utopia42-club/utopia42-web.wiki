@@ -194,8 +194,8 @@ As the name suggests you can place blocks in game using this method. This method
 	```
 - ***placeBlocks*** (blocks: MetaBlock[]) -> Map<Position, boolean>
 This method allows you to place multiple blocks in game with the option of attaching metablocks to them. For example, the following script puts two white blocks and one stone block above them with an nft block attach to it. You can see the result in this [image](https://ipfs.io/ipfs/QmNPaKfXo3R86d9jr2GaFmtEnbt88bNXBpAeZbEzcUYtFD). This [file](https://github.com/Utopia42-club/utopia42-web/blob/develop/src/app/utopia-game/plugin/models.ts) shows the possible formats for the MetaBlock type.
-        ```ts
-        const nftWallData = [
+	```ts
+	const nftWallData = [
             {
                 position: { x: -3066, y: 32, z: -860 },
                 type: { blockType: "#ffffff" }
@@ -223,7 +223,7 @@ This method allows you to place multiple blocks in game with the option of attac
         ]
         let result = await rxjs.firstValueFrom(UtopiaApi.placeBlocks(nftWallData));
         // result --> result {(-3066, 32, -860): true, (-3066, 33, -860): true, (-3066, 34, -860): true}
-        ```
+	```
 - ***getPlayerPosition*** ( ) -> { x:number, y:number, z:number }
 	Used for getting current position of player in game
 	```ts
