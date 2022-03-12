@@ -224,6 +224,9 @@ This method allows you to place multiple blocks in game with the option of attac
     let result = await rxjs.firstValueFrom(UtopiaApi.placeBlocks(nftWallData));
     // result --> {(-3066, 32, -860): true, (-3066, 33, -860): true, (-3066, 34, -860): true}
 	```
+- ***selectBlocks*** (blocks: Position[]) -> Map<Position, boolean>
+Used for selecting blocks (and the attached metablocks) at specific positions. For instance `UtopiaApi.selectBlocks([{x: 0, y:33, z: 0}, {x: 0, y:34, z: 0}])` will try to select blocks at given positions an will return a boolean for each, indicating whether the selection was successful or not.
+
 - ***getPlayerPosition*** ( ) -> { x:number, y:number, z:number }
 	Used for getting current position of player in game
 	```ts
