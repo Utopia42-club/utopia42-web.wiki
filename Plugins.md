@@ -74,7 +74,7 @@ Default value of list inputs would be like : [1, 2, 3] for number field
 | 'position' | Getting a position in game from user (This field also allows users to select their current position or any of the marker blocks in the game as a value) |
 | 'land' | Combo box which its values are user owned lands | 
 | 'blockType' | A combo box whose values represent the different types of blocks supported in the game | 
-
+| 'file' | Getting a file from user | 
 
 ### Example of getting input from user 
 Consider an example where you want to get two positions from the user and one block type to connect those two positions with that specific block type. Let's call it _BlockBuilder_. Here is how you can do it:
