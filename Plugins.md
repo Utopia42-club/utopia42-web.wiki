@@ -192,6 +192,38 @@ As the name suggests you can place blocks in game using this method. This method
 	else
 		console.log("Failed to place the block")
 	```
+- ***placeBlocks*** (blocks: MetaBlock[]) -> Map<Position, boolean>
+This method allows you to place multiple blocks in game with the option of attaching metablocks to them. For example, the following script puts two white blocks and one stone block above them with an nft block attach to it. You can see them result in this [image](https://ipfs.io/ipfs/QmNPaKfXo3R86d9jr2GaFmtEnbt88bNXBpAeZbEzcUYtFD). 
+`    const nftWallData = [
+        {
+            position: { x: -3066, y: 32, z: -860 },
+            type: { blockType: "#ffffff" }
+        },
+        {
+            position: { x: -3066, y: 33, z: -860 },
+            type: { blockType: "#ffffff" }
+        },
+        {
+            position: { x: -3066, y: 34, z: -860 },
+            type: {
+                blockType: "stone",
+                metaBlock: {
+                    type: "nft",
+                    properties: {
+                        back: {
+                            url: "https://ipfs.io/ipfs/Qmci1pGaUmvb6StPxdGp1WqfK9QjPjdf43nCbY5LJ9y1MY",
+                            width: 2, height: 2,
+                            marketUrl: "https://opensea.io/assets/0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d/4671",
+                        },
+                    },
+                },
+            },
+        },
+    ]
+    let result = await rxjs.firstValueFrom(UtopiaApi.placeBlocks(nftWallData));
+    // result --> result {(-3066, 32, -860): true, (-3066, 33, -860): true, (-3066, 34, -860): true}`
+
+
 - ***getPlayerPosition*** ( ) -> { x:number, y:number, z:number }
 	Used for getting current position of player in game
 	```ts
