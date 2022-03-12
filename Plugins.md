@@ -222,7 +222,8 @@ const nftWallData = [
         },
     ]
     let result = await rxjs.firstValueFrom(UtopiaApi.placeBlocks(nftWallData));
-    // result --> result {(-3066, 32, -860): true, (-3066, 33, -860): true, (-3066, 34, -860): true}```
+    // result --> result {(-3066, 32, -860): true, (-3066, 33, -860): true, (-3066, 34, -860): true}
+```
 
 
 - ***getPlayerPosition*** ( ) -> { x:number, y:number, z:number }
