@@ -308,7 +308,7 @@ There are two different type of methods in UtopiaApi:
 ### list of all available methods of the second type
 
 - **_currentLand_** ( ) -> Land
-  Used for getting current wallet address that user is logged in with
+  Returns an observable which receives a value every time the player enters a new land
   ```ts
   UtopiaApi.currentLand().subscribe(
     (land) => {
@@ -330,7 +330,7 @@ There are two different type of methods in UtopiaApi:
   ```
 
 - **_blockPlaced_** ( ) -> BlockPlaceEvent
-  Used for getting current wallet address that user is logged in with
+  Returns an observable which receives a value every time the player places a block
   ```ts
   UtopiaApi.blockPlaced().subscribe(
     (event) => {
