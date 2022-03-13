@@ -212,7 +212,7 @@ There are two different type of methods in UtopiaApi:
 1. Methods which involve changing something in the game or getting data from it, and afterwards it is completed
 2. Methods returning an observable which will continue to receive values throughout the plugin runtime. For example, the _currentLand_ method returns an observable which receives a value every time the player enters a new land
 
-Here is a list of all available methods of the first type:
+### list of all available methods of the first type
 
 - **_placeBlock_** (type: string, x: number, y: number, z: number) -> boolean
   As the name suggests you can place blocks in game using this method. This method returns a boolean indicating whether or not the block is placed in the game. For example placing a block at the exact player position will fail and return false.
@@ -305,7 +305,7 @@ Here is a list of all available methods of the first type:
   let wallet = await rxjs.firstValueFrom(UtopiaApi.getCurrentWallet());
   ```
 
-Here is a list of all available methods of the second type:
+### list of all available methods of the second type
 
 - **_currentLand_** ( ) -> Land
   Used for getting current wallet address that user is logged in with
