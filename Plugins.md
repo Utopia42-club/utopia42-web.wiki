@@ -214,7 +214,7 @@ There are two different type of methods in UtopiaApi:
 
 ### list of all available methods of the first type
 
-- **_placeBlock_** (type: string, x: number, y: number, z: number) -> boolean
+- **_placeBlock_** (type: string, x: number, y: number, z: number) -> boolean  
   As the name suggests you can place blocks in game using this method. This method returns a boolean indicating whether or not the block is placed in the game. For example placing a block at the exact player position will fail and return false.
   Here's how it's used:
 
@@ -224,7 +224,7 @@ There are two different type of methods in UtopiaApi:
 	else console.log("Failed to place the block");
 	```
 
-- **_placeBlocks_** (blocks: MetaBlock[]) -> Map<Position, boolean>
+- **_placeBlocks_** (blocks: MetaBlock[]) -> Map<Position, boolean>  
   This method allows you to place multiple blocks in game with the option of attaching metablocks to them. For example, the following script puts two white blocks and one stone block above them with an nft block attach to it. You can see the result in this [image](https://ipfs.io/ipfs/QmNPaKfXo3R86d9jr2GaFmtEnbt88bNXBpAeZbEzcUYtFD). This [file](https://github.com/Utopia42-club/utopia42-web/blob/develop/src/app/utopia-game/plugin/models.ts) shows the possible formats for the MetaBlock type.
   ```ts
    const nftWallData = [
@@ -256,10 +256,10 @@ There are two different type of methods in UtopiaApi:
     let result = await rxjs.firstValueFrom(UtopiaApi.placeBlocks(nftWallData));
     // result --> {(-3066, 32, -860): true, (-3066, 33, -860): true, (-3066, 34, -860): true}
    ```
-- **_selectBlocks_** (positions: Position[]) -> Map<Position, boolean>
+- **_selectBlocks_** (positions: Position[]) -> Map<Position, boolean>  
   Used for selecting blocks (and the attached metablocks) at specific positions. For instance `UtopiaApi.selectBlocks([{x: 0, y:33, z: 0}, {x: 0, y:34, z: 0}])` will try to select blocks at given positions, and returns a boolean for each, indicating whether the selection was successful or not.
 
-- **_getPlayerPosition_** ( ) -> { x:number, y:number, z:number }
+- **_getPlayerPosition_** ( ) -> { x:number, y:number, z:number }  
   Used for getting current position of player in game
   ```ts
   let position = await rxjs.firstValueFrom(UtopiaApi.getPlayerPosition());
@@ -267,12 +267,12 @@ There are two different type of methods in UtopiaApi:
     "Player is now at x:" + position.x + " y:" + position.y + " z:" + position.z
   );
   ```
-- **_getBlockTypes_** ( ) -> string[]
+- **_getBlockTypes_** ( ) -> string[]  
   Used for getting list of supported block types in game
   ```ts
   let types = await rxjs.firstValueFrom(UtopiaApi.getBlockTypes());
   ```
-- **_getPlayerLands_** ( ) -> Land[]
+- **_getPlayerLands_** ( ) -> Land[]  
   Used for getting list of user lands
   ```ts
   let lands = await rxjs.firstValueFrom(UtopiaApi.getPlayerLands());
@@ -286,12 +286,12 @@ There are two different type of methods in UtopiaApi:
   // owner?: string;
   // properties?: { color:string };
   ```
-- **_getCurrentLand_** ( ) -> Land
+- **_getCurrentLand_** ( ) -> Land  
   Used for getting the land user is currently in
   ```ts
   let land = await rxjs.firstValueFrom(UtopiaApi.getCurrentLand());
   ```
-- **_getMarkers_** ( ) -> Marker[]
+- **_getMarkers_** ( ) -> Marker[]  
   Used for getting available markers in game
   ```ts
   let markers = await rxjs.firstValueFrom(UtopiaApi.getMarkers());
@@ -299,7 +299,7 @@ There are two different type of methods in UtopiaApi:
   // position: { x:number, y:number, z:number };
   // name?: string;
   ```
-- **_getCurrentWallet_** ( ) -> string
+- **_getCurrentWallet_** ( ) -> string  
   Used for getting current wallet address that user is logged in with
   ```ts
   let wallet = await rxjs.firstValueFrom(UtopiaApi.getCurrentWallet());
@@ -307,7 +307,7 @@ There are two different type of methods in UtopiaApi:
 
 ### list of all available methods of the second type
 
-- **_currentLand_** ( ) -> Land
+- **_currentLand_** ( ) -> Land  
   Returns an observable which receives a value every time the player enters a new land
   ```ts
   UtopiaApi.currentLand().subscribe(
@@ -329,7 +329,7 @@ There are two different type of methods in UtopiaApi:
   // properties?: { color:string };
   ```
 
-- **_blockPlaced_** ( ) -> BlockPlaceEvent
+- **_blockPlaced_** ( ) -> BlockPlaceEvent  
   Returns an observable which receives a value every time the player places a block
   ```ts
   UtopiaApi.blockPlaced().subscribe(
