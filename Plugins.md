@@ -87,8 +87,8 @@ Default value of list inputs would be like : [1, 2, 3] for number field
 | 'text'      | Simple text field                                                                                                                                       |
 | 'number'    | Simple number field                                                                                                                                     |
 | 'selection' | Using this along with options creates a combo box with provided options for user to select from                                                         |
-| 'position'  | Getting a position in game from user (This field also allows users to select their current position or any of the marker blocks in the game as a value) |
-| 'land'      | Combo box which its values are user owned lands                                                                                                         |
+| 'position'  | Getting a position in the game from the user (This field also allows users to select their current position or any of the marker blocks in the game as a value) |
+| 'land'      | Combo box whose values are user-owned lands                                                                                                         |
 | 'blockType' | A combo box whose values represent the different types of blocks supported in the game                                                                  |
 | 'file'      | Getting a file from user                                                                                                                                |
 
@@ -125,7 +125,7 @@ var userInputs = await rxjs.firstValueFrom(
 console.log(userInputs);
 ```
 
-**WARNING**: UtopiaApi.getInputsFromUser, will returns an error through observable if the user cancels the inputs dialog. So a better approach would be to surround the code with a try catch block:
+**WARNING**: UtopiaApi.getInputsFromUser, will return an error through observable if the user cancels the inputs dialog. So a better approach would be to surround the code with a try-catch block:
 
 ```js
 try {
